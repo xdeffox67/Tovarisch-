@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c34">
+  <meta name="description" content="Товарищ — личный голосовой помощник с локальными заметками и командами.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Товарищ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Товарищ</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
+      <div class="brand-copy"><div class="brand-name">ТОВАРИЩ</div><div class="brand-sub">ЛИЧНЫЙ ПОМОЩНИК <b>·</b> ЛОКАЛЬНЫЙ РЕЖИМ</div></div>
+      <button class="icon-button" id="settingsBtn" aria-label="Настройки" title="Настройки">⚙</button>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="eyebrow"><span class="status-dot"></span> СИСТЕМА ГОТОВА</div>
+        <h1>На связи.</h1>
+        <p>Чем займёмся?</p>
+        <div class="orb-wrap">
+          <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+          <button class="orb" id="micBtn" aria-label="Начать голосовой ввод"><span class="orb-core"><span class="sound-bars"><i></i><i></i><i></i><i></i><i></i></span></span></button>
+        </div>
+        <div class="mic-caption" id="micCaption">НАЖМИ, ЧТОБЫ ГОВОРИТЬ</div>
+      </section>
+
+      <section class="chat-panel" aria-label="Диалог">
+        <div class="section-line"><span>ДИАЛОГ</span><button id="clearBtn" class="text-button">Очистить</button></div>
+        <div id="messages" class="messages" aria-live="polite">
+          <article class="message assistant"><div class="avatar">Т</div><div class="bubble"><div class="bubble-meta">ТОВАРИЩ <span>СЕЙЧАС</span></div>Я готов. Могу сохранять заметки, искать информацию, открывать сайты и помогать с простыми задачами. Скажи или напиши команду.</div></article>
+        </div>
+        <form id="composer" class="composer">
+          <input id="messageInput" autocomplete="off" placeholder="Напиши Товарищу…" aria-label="Сообщение">
+          <button class="send-button" type="submit" aria-label="Отправить">↑</button>
+        </form>
+      </section>
+
+      <section class="quick-actions">
+        <div class="section-line"><span>БЫСТРЫЕ КОМАНДЫ</span></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-prompt="Который час?"><span class="quick-icon">◷</span><span>Время</span></button>
+          <button class="quick-card" data-prompt="Открой карты и найди ближайший парк"><span class="quick-icon">⌖</span><span>Карты</span></button>
+          <button class="quick-card" data-prompt="Создай заметку: "><span class="quick-icon">▤</span><span>Заметка</span></button>
+          <button class="quick-card" data-prompt="Найди в интернете "><span class="quick-icon">⌕</span><span>Поиск</span></button>
+        </div>
+      </section>
+    </main>
+    <footer><span>ТОВАРИЩ <b>0.2 WEB</b></span><span id="connectionState">РАБОТАЕТ НА УСТРОЙСТВЕ</span></footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><div><div class="eyebrow">ПАРАМЕТРЫ</div><h2>Настройки</h2></div><button id="closeSettings" class="icon-button" aria-label="Закрыть">×</button></div>
+    <label class="setting-row"><span><b>Голосовой ответ</b><small>Озвучивать ответы Товарища</small></span><input id="speechToggle" type="checkbox" checked></label>
+    <label class="setting-row"><span><b>Сохранение истории</b><small>Хранить диалог на этом iPhone</small></span><input id="historyToggle" type="checkbox" checked></label>
+    <div class="settings-note">Веб-версия не использует облачный ИИ: заметки, история и команды обрабатываются в браузере. Для распознавания речи браузер может использовать системные сервисы Apple.</div>
+    <button id="exportNotes" class="wide-button">Экспортировать заметки</button>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
