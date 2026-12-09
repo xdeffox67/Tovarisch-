@@ -1,0 +1,7 @@
+name = "tovarish-api"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+
+[vars]
+ALLOWED_ORIGIN = "https://xdeffox67.github.io"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
