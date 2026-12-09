@@ -67,11 +67,14 @@ export default {
           "Content-Type": "application/json",
           "x-goog-api-key": env.GEMINI_API_KEY
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents,
-          generationConfig: { temperature: 0.65, maxOutputTokens: 1200 }
-        })
+        
+body: JSON.stringify({
+  systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+  contents,
+  tools: [{ google_search: {} }],
+  generationConfig: { temperature: 1.0, maxOutputTokens: 1200 }
+})
+
       });
         } catch (error) {
       console.error("GEMINI_UPSTREAM_ERROR:", error);
