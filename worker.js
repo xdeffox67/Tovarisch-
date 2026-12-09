@@ -73,8 +73,11 @@ export default {
           generationConfig: { temperature: 0.65, maxOutputTokens: 1200 }
         })
       });
-    } catch {
-      return json({ error: "Не удалось связаться с ИИ-сервисом. Проверь интернет и попробуй ещё раз." }, 502, headers);
+        } catch (error) {
+      console.error("GEMINI_UPSTREAM_ERROR:", error);
+      return json({
+        error: "Не удалось связаться с ИИ-сервисом. Проверь интернет и попробуй ещё раз."
+      }, 502, headers);
     }
 
     const raw = await upstream.text();
