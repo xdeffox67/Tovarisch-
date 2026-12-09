@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101c34">
-  <meta name="description" content="Товарищ — личный голосовой помощник с локальными заметками и командами.">
+  <meta name="theme-color" content="#f4f5f7">
+  <meta name="description" content="Товарищ — личный интеллектуальный помощник.">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Товарищ">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -17,54 +17,55 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
-      <div class="brand-copy"><div class="brand-name">ТОВАРИЩ</div><div class="brand-sub">ЛИЧНЫЙ ПОМОЩНИК <b>·</b> ЛОКАЛЬНЫЙ РЕЖИМ</div></div>
-      <button class="icon-button" id="settingsBtn" aria-label="Настройки" title="Настройки">⚙</button>
+      <a class="brand" href="./" aria-label="Товарищ — главная">
+        <span class="brand-mark" aria-hidden="true">т</span>
+        <span class="brand-copy"><strong>Товарищ</strong><small>личный помощник</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="status-pill"><i></i><span id="connectionState">На устройстве</span></span>
+        <button class="icon-button" id="settingsBtn" aria-label="Настройки" title="Настройки">☰</button>
+      </div>
     </header>
 
     <main>
-      <section class="hero" id="hero">
-        <div class="eyebrow"><span class="status-dot"></span> СИСТЕМА ГОТОВА</div>
-        <h1>На связи.</h1>
-        <p>Чем займёмся?</p>
-        <div class="orb-wrap">
-          <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
-          <button class="orb" id="micBtn" aria-label="Начать голосовой ввод"><span class="orb-core"><span class="sound-bars"><i></i><i></i><i></i><i></i><i></i></span></span></button>
-        </div>
-        <div class="mic-caption" id="micCaption">НАЖМИ, ЧТОБЫ ГОВОРИТЬ</div>
-      </section>
+      <section class="welcome" id="hero"><h1>Чем займёмся?</h1></section>
 
       <section class="chat-panel" aria-label="Диалог">
-        <div class="section-line"><span>ДИАЛОГ</span><button id="clearBtn" class="text-button">Очистить</button></div>
+        <div class="chat-heading">
+          <div><h2>Товарищ</h2><p>Личный ИИ-помощник</p></div>
+          <button id="clearBtn" class="text-button">Очистить</button>
+        </div>
         <div id="messages" class="messages" aria-live="polite">
-          <article class="message assistant"><div class="avatar">Т</div><div class="bubble"><div class="bubble-meta">ТОВАРИЩ <span>СЕЙЧАС</span></div>Я готов. Могу сохранять заметки, искать информацию, открывать сайты и помогать с простыми задачами. Скажи или напиши команду.</div></article>
+          <article class="message assistant"><div class="avatar">т</div><div class="message-content"><div class="bubble-meta">ТОВАРИЩ <span>СЕЙЧАС</span></div><div class="bubble">Я на связи. Задай вопрос или расскажи, что нужно сделать. Постараюсь разобраться и помочь.</div></div></article>
         </div>
         <form id="composer" class="composer">
-          <input id="messageInput" autocomplete="off" placeholder="Напиши Товарищу…" aria-label="Сообщение">
-          <button class="send-button" type="submit" aria-label="Отправить">↑</button>
+          <button class="mic-button" id="micBtn" type="button" aria-label="Голосовой ввод" title="Голосовой ввод"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg></button>
+          <input id="messageInput" autocomplete="off" placeholder="Сообщение…" aria-label="Сообщение">
+          <button class="send-button" id="sendBtn" type="submit" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
         </form>
+        <div class="mic-caption" id="micCaption" aria-live="polite">Нажмите на микрофон, чтобы говорить</div>
       </section>
 
-      <section class="quick-actions">
-        <div class="section-line"><span>БЫСТРЫЕ КОМАНДЫ</span></div>
+      <section class="quick-actions" aria-label="Быстрые действия">
+        <div class="section-line"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span></div>
         <div class="quick-grid">
           <button class="quick-card" data-prompt="Который час?"><span class="quick-icon">◷</span><span>Время</span></button>
-          <button class="quick-card" data-prompt="Открой карты и найди ближайший парк"><span class="quick-icon">⌖</span><span>Карты</span></button>
-          <button class="quick-card" data-prompt="Создай заметку: "><span class="quick-icon">▤</span><span>Заметка</span></button>
+          <button class="quick-card" data-prompt="Создай заметку: "><span class="quick-icon">＋</span><span>Заметка</span></button>
           <button class="quick-card" data-prompt="Найди в интернете "><span class="quick-icon">⌕</span><span>Поиск</span></button>
+          <button class="quick-card" data-prompt="Открой карты и найди ближайший парк"><span class="quick-icon">⌖</span><span>Карты</span></button>
         </div>
       </section>
     </main>
-    <footer><span>ТОВАРИЩ <b>0.2 WEB</b></span><span id="connectionState">РАБОТАЕТ НА УСТРОЙСТВЕ</span></footer>
   </div>
 
   <dialog id="settingsDialog">
     <div class="dialog-head"><div><div class="eyebrow">ПАРАМЕТРЫ</div><h2>Настройки</h2></div><button id="closeSettings" class="icon-button" aria-label="Закрыть">×</button></div>
     <label class="setting-row"><span><b>Голосовой ответ</b><small>Озвучивать ответы Товарища</small></span><input id="speechToggle" type="checkbox" checked></label>
     <label class="setting-row"><span><b>Сохранение истории</b><small>Хранить диалог на этом iPhone</small></span><input id="historyToggle" type="checkbox" checked></label>
-    <div class="settings-note">Веб-версия не использует облачный ИИ: заметки, история и команды обрабатываются в браузере. Для распознавания речи браузер может использовать системные сервисы Apple.</div>
+    <div class="settings-note">Ответы ИИ обрабатываются через защищённый сервер. Ключ доступа хранится на сервере и не публикуется в приложении. Не отправляй сюда пароли и другую конфиденциальную информацию.</div>
     <button id="exportNotes" class="wide-button">Экспортировать заметки</button>
   </dialog>
+  <script src="config.js"></script>
   <script src="app.js" defer></script>
 </body>
 </html>
